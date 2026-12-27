@@ -9,19 +9,29 @@
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="canonical" href="https://wowmoman.de/blog.html" />
+  <meta property="og:site_name" content="WowMoman" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog – WowMoman | Zurück ins Leben" />
+  <meta property="og:description" content="Der WowMoman-Blog: ehrliche Reiseberichte, der Phönix-Vlog und die Rubrik Zurück ins Leben über Erschöpfung, Broken Mom und den Weg zurück in die Kraft." />
+  <meta property="og:url" content="https://wowmoman.de/blog.html" />
+  <meta property="og:image" content="https://wowmoman.de/assets/img/hero-phoenix.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
-  <nav class="nav">
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <nav class="nav" aria-label="Hauptnavigation">
     <div class="container">
       <a href="index.html" class="brand">Wow<span>Moman</span></a>
-      <button class="nav-toggle" aria-label="Menü">&#9776;</button>
-      <div class="nav-links">
+      <button class="nav-toggle" type="button" aria-label="Hauptmenü" aria-controls="main-nav-links" aria-expanded="false"><span class="icon" aria-hidden="true">&#9776;</span> Menü</button>
+      <div class="nav-links" id="main-nav-links">
         <a href="index.html">Start</a>
         <a href="index.html#saeulen">Methode</a>
         <a href="index.html#wahrheit">Keine Ausreden</a>
         <a href="nischen.html">Dein Business</a>
-        <a href="blog.html" class="active">Blog</a>
+        <a href="blog.html" class="active" aria-current="page">Blog</a>
         <a href="shop.html">Shop</a>
         <a href="wowmoms.html">WowMoms</a>
         <a href="hater.html">Hater</a>
@@ -29,6 +39,7 @@
       </div>
     </div>
   </nav>
+  <main id="main-content" tabindex="-1">
 
   <!-- Blog-Hero -->
   <header class="hero" style="min-height:52vh;">
@@ -66,7 +77,7 @@
           <div class="cover"><span class="cat">Das 0-Euro-Versprechen</span></div>
           <div class="body">
             <h3>Broke, aber bereit: Ohne einen Cent dein Business starten</h3>
-            <p>Bürgergeld, Tafel, leeres Konto &ndash; und trotzdem eine Idee im Kopf? Schick mir deinen geschwärzten Bescheid und du bekommst die komplette Anleitung. Für exakt 0 Euro.</p>
+            <p>Bürgergeld, Tafel, leeres Konto &ndash; und trotzdem eine Idee im Kopf? Das geplante 0-Euro-Angebot und erste kostenlose Schritte.</p>
             <a href="blog-0euro.html" class="more">Weiterlesen &rarr;</a>
           </div>
         </article>
@@ -121,7 +132,7 @@
           <div class="body">
             <h3>Heute habe ich das online gestellt &ndash; ungeschönt</h3>
             <p>Ein Tag im echten Aufbau: was funktioniert hat, was gescheitert ist, und warum Tränen abwischen und weitermachen der ganze Trick ist.</p>
-            <a href="#" class="more">Weiterlesen &rarr;</a>
+            <span class="availability">Beitrag in Vorbereitung</span>
           </div>
         </article>
 
@@ -130,7 +141,7 @@
           <div class="body">
             <h3>Mehr als nur müde: Die vielen Gesichter der Erschöpfung</h3>
             <p>Der Unterschied zwischen klinischer Depression und einer Erschöpfung nach harten Lebensbrüchen &ndash; und warum beides ernst ist.</p>
-            <a href="#" class="more">Weiterlesen &rarr;</a>
+            <span class="availability">Beitrag in Vorbereitung</span>
           </div>
         </article>
 
@@ -139,7 +150,7 @@
           <div class="body">
             <h3>Alle wollen was von mir &ndash; und wo bleibe ich?</h3>
             <p>Wie du das schlechte Gewissen ablegst, wenn du als Mutter eigene Wünsche hast, und radikal &bdquo;Nein&ldquo; zu den Erwartungen anderer sagst.</p>
-            <a href="#" class="more">Weiterlesen &rarr;</a>
+            <span class="availability">Beitrag in Vorbereitung</span>
           </div>
         </article>
 
@@ -148,7 +159,7 @@
           <div class="body">
             <h3>Vom Vegetieren zum Handeln: Dein Traum als bestes Antidepressivum</h3>
             <p>Wie eine echte Vision und das erste selbstverdiente Geld dein Selbstwertgefühl wie ein Katapult nach oben schießen.</p>
-            <a href="#" class="more">Weiterlesen &rarr;</a>
+            <span class="availability">Beitrag in Vorbereitung</span>
           </div>
         </article>
 
@@ -157,14 +168,14 @@
           <div class="body">
             <h3>Wo ist die ganze Schönheit hin?</h3>
             <p>Ein Plädoyer für mehr modischen Selbstrespekt &ndash; und warum jeder Tag ein guter Tag ist, um fantastisch auszusehen.</p>
-            <a href="#" class="more">Weiterlesen &rarr;</a>
+            <span class="availability">Beitrag in Vorbereitung</span>
           </div>
         </article>
 
       </div>
 
       <!-- Werbe-Platzhalter -->
-      <div class="ad-slot leaderboard reveal">
+      <div class="ad-slot leaderboard reveal" hidden>
         <span class="label">Anzeige</span>
         <p style="margin:6px 0 0;">Werbeplatz im Blog &ndash; dezent zwischen den Beiträgen.</p>
       </div>
@@ -175,13 +186,15 @@
   <section class="section-dark cta-band">
     <div class="container reveal">
       <h2>Willst du nichts verpassen?</h2>
-      <form class="newsletter" data-newsletter>
-        <input type="email" placeholder="Deine E-Mail-Adresse" required aria-label="E-Mail" />
-        <button type="submit" class="btn btn-primary">Abonnieren</button>
-      </form>
+      <div class="cta-actions">
+        <a href="downloads/10-affirmationen-der-gewinnerin.pdf" class="btn btn-primary" download>10 Affirmationen kostenlos laden</a>
+        <a href="blog-0euro.html" class="btn btn-ghost">Zum kostenlosen 0-Euro-Start</a>
+      </div>
+      <p class="availability">Weitere Starter-Angebote und der Newsletter sind noch nicht eingerichtet. Derzeit ist keine Anmeldung möglich.</p>
     </div>
   </section>
 
+  </main>
   <footer>
     <div class="container">
       <div class="foot-bottom" style="border:0;margin:0;padding:0;">

@@ -7,27 +7,24 @@
 (function () {
   "use strict";
 
-  /* ---- Mobile-Nav ---- */
+  /* ---- Mobile- und Tablet-Navigation ---- */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.querySelector(".nav-links");
   if (toggle && links) {
-    toggle.addEventListener("click", function () {
-      links.classList.toggle("open");
-    });
+    var media = window.matchMedia("(max-width: 1180px)");
+    function setMenu(open, restoreFocus) {
+      links.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (restoreFocus) toggle.focus();
+    }
+    toggle.addEventListener("click", function () { setMenu(!links.classList.contains("open")); });
+    links.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && links.classList.contains("open")) setMenu(false, true); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".nav") && links.classList.contains("open")) setMenu(false); });
+    function closeAtBreakpoint(e) { if (!e.matches) setMenu(false); }
+    if (media.addEventListener) media.addEventListener("change", closeAtBreakpoint); else media.addListener(closeAtBreakpoint);
   }
-
-  /* ---- Scroll-Reveals ---- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
+  document.documentElement.classList.add("js");
 
   /* ---- Affirmationen-Rotator ---- */
   var affirmText = document.querySelector(".affirm-text");
@@ -56,6 +53,7 @@
       affirmations.forEach(function (_, i) {
         var b = document.createElement("button");
         b.setAttribute("aria-label", "Affirmation " + (i + 1));
+        b.type = "button";
         b.addEventListener("click", function () { show(i); });
         dotsWrap.appendChild(b);
         dots.push(b);
@@ -63,7 +61,7 @@
     }
     function render() {
       affirmText.textContent = "„" + affirmations[idx] + "“";
-      dots.forEach(function (d, i) { d.classList.toggle("active", i === idx); });
+      dots.forEach(function (d, i) { d.classList.toggle("active", i === idx); d.setAttribute("aria-pressed", String(i === idx)); });
     }
     function show(i) {
       idx = (i + affirmations.length) % affirmations.length;
@@ -71,7 +69,18 @@
       setTimeout(function () { render(); affirmText.classList.remove("fade"); }, 320);
     }
     render();
-    setInterval(function () { show(idx + 1); }, 5000);
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var timer = null, paused = motion.matches;
+    var pause = document.createElement("button"); pause.type = "button"; pause.className = "affirm-pause";
+    function updateTimer() {
+      if (timer !== null) clearInterval(timer); timer = null;
+      if (!paused && !document.hidden) timer = setInterval(function () { show(idx + 1); }, 5000);
+      pause.textContent = paused ? "Automatische Anzeige starten" : "Automatische Anzeige pausieren";
+    }
+    pause.addEventListener("click", function () { paused = !paused; updateTimer(); });
+    if (dotsWrap) dotsWrap.after(pause);
+    document.addEventListener("visibilitychange", updateTimer);
+    updateTimer();
   }
 
   /* ---- Hero-Video-Andockstelle ----
@@ -79,12 +88,5 @@
      (siehe scroll-cinematic Skill). Aktuell nur Platzhalter-Gradient im CSS. */
   window.WOWMOMAN_HERO_READY = true;
 
-  /* ---- Newsletter-Platzhalter ---- */
-  var forms = document.querySelectorAll("form[data-newsletter]");
-  forms.forEach(function (f) {
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      f.innerHTML = '<p style="color:var(--gold-400);font-weight:700;margin:0;">Danke! Du bist dabei. Check dein Postfach. 💛</p>';
-    });
-  });
+  /* Kein Newsletter-Versand: keine E-Mail-Eingabe ohne Dienst. */
 })();

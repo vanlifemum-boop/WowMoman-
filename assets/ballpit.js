@@ -1,5 +1,5 @@
 /* WowMoman — schwebende Kugel-Ebene (vanilla Three.js, lokal gevendort)
-   Physik-Kugeln in Markenfarben als fixe Ebene über der ganzen Seite:
+   Physik-Kugeln in Markenfarben innerhalb der Hero-Fläche:
    sie folgen der Maus, bekommen beim Scrollen Schub und werden über
    Text durchsichtig, damit alles lesbar bleibt. */
 import {
@@ -15,21 +15,26 @@ if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
 function init() {
   const COLORS = ["#e0479a", "#7b3fa0", "#f3eef5", "#c98adf", "#b53d8f"];
-  const COUNT = 90;              // wie Version 1 — volles Bällebad
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  const COUNT = touch ? 32 : 68; // weniger GPU-Last auf Tablet und Mobilgeräten
   const CURSOR_R = 1.4;          // unsichtbarer Cursor-Schieber
-  const ALPHA_FULL = 0.95, ALPHA_TEXT = 0.18;
+  const ALPHA_FULL = touch ? 0.68 : 0.88, ALPHA_TEXT = 0.12;
 
+  const heroMedia = document.querySelector("#hero-media, .hero-media");
+  if (!heroMedia) return;
+  const hero = heroMedia.closest(".hero");
+  if (!hero) return;
   const host = document.createElement("div");
   host.id = "ballpit-layer";
-  host.style.cssText = "position:fixed;inset:0;z-index:30;pointer-events:none;";
-  document.body.appendChild(host);
-  const heroMedia = document.getElementById("hero-media");
-  if (heroMedia) heroMedia.classList.add("has-ballpit");
+  host.setAttribute("aria-hidden", "true");
+  heroMedia.appendChild(host);
 
   const canvas = document.createElement("canvas");
   host.appendChild(canvas);
 
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+  let renderer;
+  try { renderer = new WebGLRenderer({ canvas, alpha: true, antialias: !touch, powerPreference: "low-power" }); } catch (e) { host.remove(); return; }
+  heroMedia.classList.add("has-ballpit");
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
 
@@ -88,8 +93,9 @@ function init() {
   const pointer = new Vector2(0.35, 0.25);
   const raycaster = new Raycaster();
   const plane = new Plane(new Vector3(0, 0, 1), 0);
-  window.addEventListener("pointermove", (e) => {
-    pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  hero.addEventListener("pointermove", (e) => {
+    const r = heroMedia.getBoundingClientRect();
+    pointer.set(((e.clientX-r.left) / Math.max(1,r.width)) * 2 - 1, -((e.clientY-r.top) / Math.max(1,r.height)) * 2 + 1);
   }, { passive: true });
 
   // Kraeftiger Scroll-Impuls
@@ -103,18 +109,19 @@ function init() {
   // Text-Rechtecke (Dokument-Koordinaten) fuer die Durchsichtig-ueber-Text-Logik
   let textRects = [];
   function collectTextRects() {
-    const els = document.querySelectorAll("h1, h2, h3, h4, p, li, blockquote, .btn, .eyebrow, .affirm-text");
+    const els = hero.querySelectorAll("h1, h2, h3, p, .btn, .eyebrow");
+    const box = heroMedia.getBoundingClientRect();
     const rects = [];
     els.forEach((el) => {
       if (!el.offsetParent && el.offsetWidth === 0) return;
       const r = el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8) return;
-      rects.push({ l: r.left, t: r.top + window.scrollY, r: r.right, b: r.bottom + window.scrollY });
+      rects.push({ l: r.left-box.left, t: r.top-box.top, r: r.right-box.left, b: r.bottom-box.top });
     });
     textRects = rects;
   }
   collectTextRects();
-  setInterval(collectTextRects, 2000); // Reveals/Layout-Aenderungen einsammeln
+  // Nur im sichtbaren Hero nötig; bei Größenänderungen/Fontrendering neu messen.
   window.addEventListener("resize", collectTextRects);
 
   function step(dt) {
@@ -153,7 +160,7 @@ function init() {
     scrollKick *= 0.88;
 
     // Projektion + Text-Check + Alpha-Blende
-    const w = window.innerWidth, h = window.innerHeight;
+    const w = heroMedia.clientWidth, h = heroMedia.clientHeight;
     const fov = (camera.fov * Math.PI) / 180;
     const wh = 2 * Math.tan(fov / 2) * camera.position.z;
     const pxPerUnit = h / wh;
@@ -161,7 +168,7 @@ function init() {
     for (let i = 1; i < COUNT; i++) {
       vProj.fromArray(pos, i * 3).project(camera);
       const sx = ((vProj.x + 1) / 2) * w;
-      const sy = ((1 - vProj.y) / 2) * h + window.scrollY; // Dokument-Koordinate
+      const sy = ((1 - vProj.y) / 2) * h;
       const rPx = size[i] * pxPerUnit;
       let overText = false;
       for (let k = 0; k < textRects.length; k++) {
@@ -187,9 +194,9 @@ function init() {
   }
 
   function resize() {
-    const w = window.innerWidth || 1, h = window.innerHeight || 1;
+    const w = heroMedia.clientWidth || 1, h = heroMedia.clientHeight || 1;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, touch ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const fov = (camera.fov * Math.PI) / 180;
@@ -199,6 +206,8 @@ function init() {
     bounds.z = bounds.x / 4;
   }
   window.addEventListener("resize", resize);
+  if ("ResizeObserver" in window) new ResizeObserver(() => { resize(); collectTextRects(); }).observe(heroMedia);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(collectTextRects);
   resize();
 
   const clock = new Clock();
@@ -213,6 +222,13 @@ function init() {
     if (on && !running) { running = true; clock.start(); loop(); }
     else if (!on && running) { running = false; cancelAnimationFrame(raf); clock.stop(); }
   }
-  setRunning(true);
-  document.addEventListener("visibilitychange", () => setRunning(!document.hidden));
+  let heroVisible = true;
+  function updateRunning() { setRunning(heroVisible && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; updateRunning(); }, {threshold: 0.01}).observe(hero);
+  }
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.addEventListener) motion.addEventListener("change", updateRunning);
+  updateRunning();
+  document.addEventListener("visibilitychange", updateRunning);
 }

@@ -9,16 +9,26 @@
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="canonical" href="https://wowmoman.de/" />
+  <meta property="og:site_name" content="WowMoman" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WowMoman — Ich gehe jetzt leben!" />
+  <meta property="og:description" content="WowMoman: Mindset, Finanzen, KI-Business &amp; Sales für Frauen, die neu anfangen. Ich gehe jetzt leben — vegetierst du noch oder kommst du mit?" />
+  <meta property="og:url" content="https://wowmoman.de/" />
+  <meta property="og:image" content="https://wowmoman.de/assets/img/hero-phoenix.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="nav">
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <nav class="nav" aria-label="Hauptnavigation">
     <div class="container">
       <a href="index.html" class="brand">Wow<span>Moman</span></a>
-      <button class="nav-toggle" aria-label="Menü">&#9776;</button>
-      <div class="nav-links">
-        <a href="index.html" class="active">Start</a>
+      <button class="nav-toggle" type="button" aria-label="Hauptmenü" aria-controls="main-nav-links" aria-expanded="false"><span class="icon" aria-hidden="true">&#9776;</span> Menü</button>
+      <div class="nav-links" id="main-nav-links">
+        <a href="index.html" class="active" aria-current="page">Start</a>
         <a href="index.html#saeulen">Methode</a>
         <a href="index.html#wahrheit">Keine Ausreden</a>
         <a href="nischen.html">Dein Business</a>
@@ -30,6 +40,7 @@
       </div>
     </div>
   </nav>
+  <main id="main-content" tabindex="-1">
 
   <!-- Hero: Phoenix-Bild als Hintergrund (assets/img/hero-phoenix.jpg, per CSS gesetzt).
        #hero-media bleibt die Andockstelle fuer das Canvas. -->
@@ -59,7 +70,7 @@
   <section id="story" class="story">
     <div class="container">
       <div class="story-grid">
-        <div class="story-photo reveal">[ Dein Foto: strahlend, selbstbewusst, nahbar ]</div>
+        <div class="story-photo placeholder-free reveal"><p class="eyebrow">WowMoman</p><h2>Ich gehe jetzt leben.</h2><p>Ein Neuanfang beginnt mit dem ersten Schritt.</p></div>
         <div class="reveal">
           <p class="eyebrow">Deine Reise</p>
           <h2>Vom Kindergarten in den Gerichtssaal &ndash; von der Broken Mom zum eigenen Imperium.</h2>
@@ -87,7 +98,7 @@
   <section class="section-dark affirmations">
     <div class="container">
       <p class="eyebrow">Tägliche Power-Affirmationen</p>
-      <div class="affirm-box"><p class="affirm-text reveal">&nbsp;</p></div>
+      <div class="affirm-box"><p class="affirm-text reveal">„Ich bin die Architektin meines Erfolgs. Ich diskutiere nicht mit meinen Zielen.“</p></div>
       <div class="affirm-dots"></div>
     </div>
   </section>
@@ -111,7 +122,7 @@
 
   <!-- Werbe-Platzhalter (dezent) -->
   <div class="container">
-    <div class="ad-slot leaderboard">
+    <div class="ad-slot leaderboard" hidden>
       <span class="label">Anzeige</span>
       <p style="margin:6px 0 0;">Werbeplatz &ndash; hier erscheint später dein Anzeigen-/Partnerbanner.</p>
     </div>
@@ -177,7 +188,7 @@
           Welt präsentierst.
         </p>
       </div>
-      <div class="story-photo reveal" style="aspect-ratio:1/1;">[ Dein &bdquo;Boutique-Look auf Budget&ldquo;-Foto ]</div>
+      <div class="story-photo placeholder-free reveal"><p class="eyebrow">Stil &amp; Selbstwert</p><h2>Boutique-Look auf Budget.</h2></div>
     </div>
   </section>
 
@@ -194,9 +205,9 @@
           <div class="body">
             <span class="tier">Freebie</span>
             <h3>Power-Frauen Finanz- &amp; Mindset-Kit</h3>
-            <p>10 Affirmationen, die 1-Euro-Spar-Methode und 3 KI-Prompts für deine erste Business-Idee.</p>
+            <p>Geplant: 10 Affirmationen, die 1-Euro-Spar-Methode und 3 KI-Prompts. Die 10 Affirmationen sind bereits kostenlos verfügbar.</p>
             <span class="price">Gratis</span>
-            <a href="#newsletter" class="btn btn-primary">Jetzt sichern</a>
+            <a href="downloads/10-affirmationen-der-gewinnerin.pdf" class="btn btn-primary" download>10 Affirmationen gratis laden</a>
           </div>
         </div>
         <div class="product reveal">
@@ -210,7 +221,7 @@
           </div>
         </div>
         <div class="product reveal">
-          <div class="thumb"><img src="assets/img/cover-der-drill.jpg" alt="Laufschuhe, Kopfhoerer und Smartphone im ersten Morgenlicht auf einer Treppenstufe — Der Drill: Keine Ausreden" loading="lazy" /></div>
+          <div class="thumb"><img src="assets/img/cover-der-drill.jpg" alt="Gestaltetes Vorschaumotiv zu Der Drill: Keine Ausreden" loading="lazy" /></div>
           <div class="body">
             <span class="tier">Der Drill</span>
             <h3>Keine Ausreden. Fang. Jetzt. An.</h3>
@@ -272,16 +283,18 @@
   <section id="newsletter" class="section-dark cta-band">
     <div class="container reveal">
       <p class="eyebrow">Kostenlos starten</p>
-      <h2>Hol dir das Power-Frauen-Kit &ndash; und komm ins Machen.</h2>
-      <p style="color:rgba(255,255,255,.85);max-width:520px;margin:10px auto 0;">Trag dich ein und du bekommst das Freebie sofort ins Postfach. Kein Druck. Wenn du Bock hast, meld dich.</p>
-      <form class="newsletter" data-newsletter>
-        <input type="email" placeholder="Deine E-Mail-Adresse" required aria-label="E-Mail" />
-        <button type="submit" class="btn btn-primary">Kit sichern</button>
-      </form>
+      <h2>Dein kostenloser Einstieg &ndash; komm ins Machen.</h2>
+      <p style="color:rgba(255,255,255,.85);max-width:520px;margin:10px auto 0;">Starte mit den bereits verfügbaren kostenlosen Inhalten. Kein Druck und keine Anmeldung nötig.</p>
+      <div class="cta-actions">
+        <a href="downloads/10-affirmationen-der-gewinnerin.pdf" class="btn btn-primary" download>10 Affirmationen kostenlos laden</a>
+        <a href="blog-0euro.html" class="btn btn-ghost">Zum kostenlosen 0-Euro-Start</a>
+      </div>
+      <p class="availability">Weitere Starter-Angebote und der Newsletter sind noch nicht eingerichtet. Derzeit ist keine Anmeldung möglich.</p>
     </div>
   </section>
 
   <!-- Footer -->
+  </main>
   <footer>
     <div class="container">
       <div class="foot-grid">

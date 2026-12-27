@@ -9,26 +9,37 @@
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="canonical" href="https://wowmoman.de/wowmoms.html" />
+  <meta property="og:site_name" content="WowMoman" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WowMoms – Für Mütter, die neu anfangen | WowMoman" />
+  <meta property="og:description" content="WowMoms: die Schwester-Marke von WowMoman speziell für Mütter. Mindset, Familienfinanzen und KI-Business trotz wenig Zeit. Von der Broken Mom zur stärksten Version deiner selbst." />
+  <meta property="og:url" content="https://wowmoman.de/wowmoms.html" />
+  <meta property="og:image" content="https://wowmoman.de/assets/img/hero-phoenix.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
-  <nav class="nav">
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <nav class="nav" aria-label="Hauptnavigation">
     <div class="container">
       <a href="index.html" class="brand">Wow<span>Moman</span></a>
-      <button class="nav-toggle" aria-label="Menü">&#9776;</button>
-      <div class="nav-links">
+      <button class="nav-toggle" type="button" aria-label="Hauptmenü" aria-controls="main-nav-links" aria-expanded="false"><span class="icon" aria-hidden="true">&#9776;</span> Menü</button>
+      <div class="nav-links" id="main-nav-links">
         <a href="index.html">Start</a>
         <a href="index.html#saeulen">Methode</a>
         <a href="index.html#wahrheit">Keine Ausreden</a>
         <a href="nischen.html">Dein Business</a>
         <a href="blog.html">Blog</a>
         <a href="shop.html">Shop</a>
-        <a href="wowmoms.html" class="active">WowMoms</a>
+        <a href="wowmoms.html" class="active" aria-current="page">WowMoms</a>
         <a href="hater.html">Hater</a>
         <a href="index.html#newsletter" class="pill">Kostenlos starten</a>
       </div>
     </div>
   </nav>
+  <main id="main-content" tabindex="-1">
 
   <!-- Hero -->
   <header class="hero" style="min-height:80vh;">
@@ -96,7 +107,7 @@
 
   <!-- Werbe-Platzhalter -->
   <div class="container">
-    <div class="ad-slot leaderboard">
+    <div class="ad-slot leaderboard" hidden>
       <span class="label">Anzeige</span>
       <p style="margin:6px 0 0;">Werbeplatz &ndash; hier erscheint später dein Anzeigen-/Partnerbanner.</p>
     </div>
@@ -152,14 +163,16 @@
     <div class="container reveal">
       <p class="eyebrow">Kostenlos starten</p>
       <h2>Werde Teil von WowMoms.</h2>
-      <p style="color:rgba(255,255,255,.85);max-width:520px;margin:10px auto 0;">Hol dir das Power-Frauen-Kit und die ersten Mama-freundlichen Schritte direkt ins Postfach.</p>
-      <form class="newsletter" data-newsletter>
-        <input type="email" placeholder="Deine E-Mail-Adresse" required aria-label="E-Mail" />
-        <button type="submit" class="btn btn-primary">Ich bin dabei</button>
-      </form>
+      <p style="color:rgba(255,255,255,.85);max-width:520px;margin:10px auto 0;">Entdecke die bereits verfügbaren kostenlosen Inhalte – ohne Anmeldung.</p>
+      <div class="cta-actions">
+        <a href="downloads/10-affirmationen-der-gewinnerin.pdf" class="btn btn-primary" download>10 Affirmationen kostenlos laden</a>
+        <a href="blog-0euro.html" class="btn btn-ghost">Zum kostenlosen 0-Euro-Start</a>
+      </div>
+      <p class="availability">Weitere Starter-Angebote und der Newsletter sind noch nicht eingerichtet. Derzeit ist keine Anmeldung möglich.</p>
     </div>
   </section>
 
+  </main>
   <footer>
     <div class="container">
       <div class="foot-grid">
